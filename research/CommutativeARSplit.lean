@@ -49,7 +49,7 @@ theorem projective_iff_extClass_eq_zero {R : Type u} [Ring R]
     obtain ⟨s, hs⟩ := Ext.covariant_sequence_exact₃ S.X₃ hS (Ext.mk₀ (𝟙 S.X₃))
       (zero_add 1) (by simp [h])
     -- Exactness lifts the identity of M to a section of P → M.
-    have section_id : Ext.homEquiv₀ s ≫ S.g = 𝟙 S.X₃ := by
+    have section_id : CategoryStruct.comp (Ext.homEquiv₀ s) S.g = 𝟙 S.X₃ := by
       apply (Ext.mk₀_bijective _ _).injective
       simpa only [← Ext.mk₀_comp_mk₀, Ext.mk₀_homEquiv₀_apply] using hs
     let retract : Retract S.X₃ S.X₂ := ⟨Ext.homEquiv₀ s, S.g, section_id⟩
@@ -242,6 +242,7 @@ private theorem exists_cover_torsion_kernel {R : Type u} [CommRing R] [IsLocalRi
       Module.IsTorsionBySet R (LinearMap.ker f) (maximalIdeal R) := by
   classical
   let k := ResidueField R
+  letI : Module.Free k (k ⊗[R] M) := Module.Free.of_divisionRing k (k ⊗[R] M)
   let b := Module.finBasis k (k ⊗[R] M)
   let q := TensorProduct.mk R k M 1
   obtain ⟨v, hv⟩ := Classical.axiomOfChoice
@@ -328,7 +329,7 @@ universe u
 for maps from the kernel into the target. -/
 private theorem ext_one_iff_extend {R : Type u} [Ring R] (N : ModuleCat.{u} R)
     {T : ShortComplex (ModuleCat.{u} R)} (hT : T.ShortExact) [Projective T.X₂] :
-    Subsingleton (Ext T.X₃ N 1) ↔ ∀ f : T.X₁ ⟶ N, ∃ g : T.X₂ ⟶ N, T.f ≫ g = f := by
+    Subsingleton (Ext T.X₃ N 1) ↔ ∀ f : T.X₁ ⟶ N, ∃ g : T.X₂ ⟶ N, CategoryStruct.comp T.f g = f := by
   constructor
   · intro h f
     obtain ⟨v, hv⟩ := Ext.contravariant_sequence_exact₁ hT N (Ext.mk₀ f) (add_zero 1)
@@ -367,20 +368,20 @@ private theorem ext_succ_iff_kernel {R : Type u} [Ring R] (N : ModuleCat.{u} R)
 extend the resulting map over the original ring, and divide by the denominator. -/
 private theorem extend_after_localizing {R : Type u} [CommRing R] (S : Submonoid R)
     {K P N : ModuleCat.{u} R} [Module.FinitePresentation R K] (f : K ⟶ P)
-    (h : ∀ a : K ⟶ N, ∃ b : P ⟶ N, f ≫ b = a)
+    (h : ∀ a : K ⟶ N, ∃ b : P ⟶ N, CategoryStruct.comp f b = a)
     (a : K.localizedModule S ⟶ N.localizedModule S) :
-    ∃ b : P.localizedModule S ⟶ N.localizedModule S, ModuleCat.localizedModuleMap S f ≫ b = a := by
+    ∃ b : P.localizedModule S ⟶ N.localizedModule S, CategoryStruct.comp (ModuleCat.localizedModuleMap S f) b = a := by
   let F := ModuleCat.localizedModuleFunctor S
   obtain ⟨⟨g, s⟩, hs⟩ := IsLocalizedModule.surj S (IsLocalizedModule.mapExtendScalars S
     (K.localizedModuleMkLinearMap S) (N.localizedModuleMkLinearMap S) (Localization S)) a.hom
   obtain ⟨b, hb⟩ := h (ModuleCat.ofHom g)
-  have he : (F.map f ≫ F.map b).hom = (s : R) • a.hom := by
+  have he : (CategoryStruct.comp (F.map f) (F.map b)).hom = (s : R) • a.hom := by
     rw [← F.map_comp, hb]
     exact hs.symm
   refine ⟨ModuleCat.ofHom (IsLocalization.mk' (Localization S) 1 s • (F.map b).hom), ?_⟩
   apply ModuleCat.hom_ext
   ext x
-  change IsLocalization.mk' (Localization S) 1 s • ((F.map f ≫ F.map b).hom x) = a.hom x
+  change IsLocalization.mk' (Localization S) 1 s • ((CategoryStruct.comp (F.map f) (F.map b)).hom x) = a.hom x
   rw [he]
   change IsLocalization.mk' (Localization S) 1 s • ((s : R) • a.hom x) = a.hom x
   rw [← algebraMap_smul (Localization S) (s : R), ← mul_smul, IsLocalization.mk'_spec,
