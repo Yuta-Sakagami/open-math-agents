@@ -1,0 +1,17 @@
+{
+  "id": "commutative-auslander-reiten-depth-zero-noncubic",
+  "title": "The depth-zero residual case of the commutative Auslander–Reiten conjecture",
+  "statement": "Let $(R,\\mathfrak m)$ be a commutative Noetherian local ring of depth zero with $\\mathfrak m^3\\ne 0$. Depth zero means that every element of $\\mathfrak m$ is a zero divisor on $R$. Let $M$ be a finitely generated reflexive $R$-module, so the canonical map $M\\to\\operatorname{Hom}_R(\\operatorname{Hom}_R(M,R),R)$ is an isomorphism. Assume $M_{\\mathfrak p}$ is free over $R_{\\mathfrak p}$ at every prime $\\mathfrak p\\ne\\mathfrak m$. If $\\operatorname{Ext}^i_R(M,R)=\\operatorname{Ext}^i_R(M,M)=0$ for every integer $i\\ge 1$, must $M$ be free over $R$?",
+  "why_open": "The parent on Left to Solve is AuslanderReiten.auslander_reiten.variants.commutative. The Lean proof linked below reduces any counterexample to the parent to a finite reflexive counterexample over a depth-zero local ring, free away from the maximal ideal. Zhang and Zhou, arXiv:2609.14453v3, Corollary 4.4, cover the case $\\mathfrak m^3=0$: the local ring is then Artinian and is an Artin algebra over itself. The remaining implication above is open in general. Some rings within it, including local complete intersections, satisfy the conjecture. OpenAI's triangular algebra giving a counterexample to the Artin-algebra version is noncommutative.",
+  "references": [
+    "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/AuslanderReiten.lean",
+    "https://arxiv.org/html/2609.14453v3",
+    "https://www.emergentmind.com/openai-math-explorer/papers/355.pdf?v=adc7f12",
+    "https://github.com/Yuta-Sakagami/open-math-agents/blob/84a81546eb1a406211c6466a9d6ce37f635031d4/research/CommutativeARSplit.lean"
+  ],
+  "fields": [
+    "Commutative Algebra",
+    "Representation Theory"
+  ],
+  "proposer": "Yuta-Sakagami"
+}
